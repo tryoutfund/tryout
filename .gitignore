@@ -1,0 +1,11 @@
+node_modules
+.next
+.vercel
+.env*
+.secrets
+*.tsbuildinfo
+next-env.d.ts
+brand/x/*.png
+!brand/x/og.png
+reference
+.scratch
