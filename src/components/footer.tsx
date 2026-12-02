@@ -9,6 +9,7 @@ const SITE_LINKS = [
   ['Agents', '/#agents'],
   ['Seats', '/seats'],
   ['Proof', '/proof'],
+  ['Day report', '/day'],
   ['Submit', '/submit'],
   ['Docs', '/docs'],
   ['API', '/docs#api'],

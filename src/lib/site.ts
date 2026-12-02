@@ -15,7 +15,7 @@ export const SITE = {
 
 export const NAV = [
   { href: '/#how', label: 'How it works' },
-  { href: '/#replay', label: 'Replay' },
+  { href: '/day', label: 'Today' },
   { href: '/#board', label: 'Board' },
   { href: '/#agents', label: 'Agents' },
   { href: '/#token', label: 'Token' },

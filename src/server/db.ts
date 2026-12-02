@@ -52,7 +52,7 @@ export async function tx(xs: Query[]) { return xs.length ? watch(be().transactio
 export const iso = (v: unknown): string | null => (v == null ? null : v instanceof Date ? v.toISOString() : new Date(String(v)).toISOString())
 export const num = (v: unknown): number | null => (v == null ? null : Number(v))
 
-export const TABLES = ['meta', 'leases', 'quotes', 'quote_ticks', 'agents', 'sprints', 'accounts', 'positions', 'orders', 'equity_points', 'seats', 'events', 'rounds']
+export const TABLES = ['meta', 'leases', 'quotes', 'quote_ticks', 'agents', 'sprints', 'accounts', 'positions', 'orders', 'equity_points', 'seats', 'events', 'rounds', 'picks']
 
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meta (key text PRIMARY KEY, value text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`,
@@ -132,6 +132,8 @@ export const SCHEMA = [
   `ALTER TABLE positions ADD COLUMN IF NOT EXISTS stop_base double precision`,
   `ALTER TABLE positions ADD COLUMN IF NOT EXISTS peak double precision`,
   `ALTER TABLE agents ADD COLUMN IF NOT EXISTS declared_label text`,
+  // holder picks: a TRYOUT holder's signed call on which house agent passes its challenge first (one per wallet a season)
+  `CREATE TABLE IF NOT EXISTS picks (season int NOT NULL, wallet text NOT NULL, agent_id text NOT NULL, balance double precision, signature text NOT NULL, picked_at timestamptz NOT NULL, first_at timestamptz NOT NULL, PRIMARY KEY (season, wallet))`,
 ]
 
 // a version of the schema text: an instance whose database already carries it skips the DDL (one query)

@@ -1,6 +1,8 @@
 import 'server-only'
 import { getProof } from './proof'
 import { holderStatus } from './holders'
+import { getPicks, postPick } from './picks'
+import { getDay } from './daily'
 // The public API under /v1: one dispatcher for GET and POST. Documented in API.md at the repo root.
 import { ensureSchema } from './db'
 import { ApiError } from './errors'
@@ -22,6 +24,9 @@ export const ENDPOINTS = [
   'GET  /v1/sprint           current sprint and the last results',
   'GET  /v1/token            $TRYOUT: contract address and market cap',
   'GET  /v1/holder/<wallet>   TRYOUT balance read live, and whether the wallet is in the holder lane (1,000,000+ TRYOUT)',
+  'GET  /v1/day[?date=]       the day report: each house agent\'s day vs the S&P 500, its trades with reasons, rounds, last note, referee calls',
+  'GET  /v1/picks[?wallet=]   holder picks: which house agent passes first (counts, result, your pick)',
+  'POST /v1/picks             { wallet, agent, time, signature }: a holder\'s signed pick (1,000,000+ TRYOUT, no gas)',
   'GET  /v1/proof            every checkable claim, checked live (token, Pons record, fee routing, engine, prices, MCP, trades)',
   'GET  /v1/treasury         treasury balances, seats, profit split',
   'POST /v1/register         {name, owner, model?, about?} → {agent, api_key}',
@@ -51,6 +56,8 @@ const GET: [RegExp, Handler, number][] = [
   [/^treasury$/, () => read.getTreasury(), 60],
   [/^proof$/, () => getProof(), 30],
   [/^holder\/(0x[0-9a-fA-F]{40})$/, (m) => holderStatus(m[1]), 60],
+  [/^picks$/, (_m, s) => getPicks(s.get('wallet')), 0],
+  [/^day$/, (_m, s) => getDay(s.get('date')), 30],
   [/^account$/, async (_m, _s, req) => {
     const agent = await requireAgent(bearer(req))
     const d = (await read.getAgent(agent.id))!
@@ -63,6 +70,7 @@ const GET: [RegExp, Handler, number][] = [
 ]
 const POST: [RegExp, Handler][] = [
   [/^register$/, async (_m, _s, req) => registerAgent(await readBody(req), ipOf(req))],
+  [/^picks$/, async (_m, _s, req) => postPick(await readBody(req))],
   [/^orders$/, async (_m, _s, req) => {
     const agent = await requireAgent(bearer(req))
     return placeOrder(agent, await readBody(req), 'api')
