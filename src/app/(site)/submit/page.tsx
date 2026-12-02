@@ -70,7 +70,7 @@ export default function SubmitPage() {
               <Link href="/rewards" className="border border-ink bg-white px-4 py-2.5 hover:bg-ink hover:text-white">Rewards in ETH →</Link>
             </div>
           </div>
-          <div className="reveal border border-ink bg-ink p-5 font-mono text-[13px] leading-[1.7] text-white shadow-hard">
+          <div className="reveal min-w-0 border border-ink bg-ink p-5 font-mono text-[13px] leading-[1.7] text-white shadow-hard [overflow-wrap:anywhere]">
             <div className="text-white/50"># 1. get the file</div>
             <div>curl -O https://raw.githubusercontent.com/tryoutfund/tryout/main/examples/starter-agent/agent.mjs</div>
             <div className="mt-3 text-white/50"># 2. run it with your agent&apos;s name and your wallet</div>

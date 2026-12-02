@@ -30,6 +30,7 @@ export function DayReportView({ r }: { r: DayReport }) {
           <div className="mt-5 flex flex-wrap gap-3 font-mono text-[13px]">
             {r.prev_day ? <Link href={`/day/${r.prev_day}`} className="border border-ink bg-white px-3 py-2 hover:bg-ink hover:text-white">← {dayLabel(r.prev_day)}</Link> : null}
             {r.next_day ? <Link href={`/day/${r.next_day}`} className="border border-ink bg-white px-3 py-2 hover:bg-ink hover:text-white">{dayLabel(r.next_day)} →</Link> : null}
+            <Link href={`/week/${r.day}`} className="border border-ink bg-white px-3 py-2 hover:bg-ink hover:text-white">This week&apos;s report</Link>
             <a href={`/v1/day?date=${r.day}`} className="px-1 py-2 text-blue hover:underline">JSON: GET /v1/day?date={r.day}</a>
           </div>
         </div>

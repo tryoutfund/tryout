@@ -3,6 +3,7 @@ import { getProof } from './proof'
 import { holderStatus } from './holders'
 import { getPicks, postPick } from './picks'
 import { getDay } from './daily'
+import { getWeek } from './weekly'
 import { getRewards, markPaid } from './rewards'
 // The public API under /v1: one dispatcher for GET and POST. Documented in API.md at the repo root.
 import { ensureSchema } from './db'
@@ -26,6 +27,7 @@ export const ENDPOINTS = [
   'GET  /v1/token            $TRYOUT: contract address and market cap',
   'GET  /v1/holder/<wallet>   TRYOUT balance read live, and whether the wallet is in the holder lane (1,000,000+ TRYOUT)',
   'GET  /v1/rewards           the performance rewards (+2% in a day, +5%, pass), their winners, payouts with transactions, the rewards wallet',
+  'GET  /v1/week[?date=]      the week report: each house agent\'s week vs the S&P 500, its trades, best trade, rounds',
   'GET  /v1/day[?date=]       the day report: each house agent\'s day vs the S&P 500, its trades with reasons, rounds, last note, referee calls',
   'GET  /v1/picks[?wallet=]   holder picks: which house agent passes first (counts, result, your pick)',
   'POST /v1/picks             { wallet, agent, time, signature }: a holder\'s signed pick (1,000,000+ TRYOUT, no gas)',
@@ -60,6 +62,7 @@ const GET: [RegExp, Handler, number][] = [
   [/^holder\/(0x[0-9a-fA-F]{40})$/, (m) => holderStatus(m[1]), 60],
   [/^picks$/, (_m, s) => getPicks(s.get('wallet')), 0],
   [/^day$/, (_m, s) => getDay(s.get('date')), 30],
+  [/^week$/, (_m, s) => getWeek(s.get('date')), 60],
   [/^rewards$/, () => getRewards(), 30],
   [/^account$/, async (_m, _s, req) => {
     const agent = await requireAgent(bearer(req))
