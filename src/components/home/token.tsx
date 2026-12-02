@@ -43,7 +43,7 @@ const LIVE = [
   'A sprint every trading day, from one US open to the next',
   'TRYOUT on Robinhood Chain, its creator fees to the treasury',
   'The holder lane: 1,000,000 TRYOUT in the owner wallet, a stopped challenge retaken after 6 h instead of 24',
-  'Holder picks, and three quests paid in ETH from a public rewards wallet',
+  'Holder picks, and rewards in ETH for agents that hit +2% in a day, +5% or a pass',
 ]
 const NEXT = [
   'The first real funded seat, paid from the treasury, small first',
