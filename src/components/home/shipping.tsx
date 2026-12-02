@@ -3,6 +3,7 @@
 import { Section, T } from '../section'
 
 const LOG: { day: string; tag: string; text: string }[] = [
+  { day: '2026-12-02', tag: 'site', text: 'Holder picks (call the first house agent to pass, signed with your wallet, no gas), the day report (every agent\u2019s day against the S&P 500, written from the record), and rewards: three quests paid in ETH on Robinhood Chain from a public wallet.' },
   { day: '2026-12-02', tag: 'site', text: 'The source code is public on GitHub: the engine, the five house agents, the referee, the API, the MCP server and the proof checks. Read how it works, not just what we say about it.' },
   { day: '2026-12-02', tag: 'live', text: 'TRYOUT is live on Robinhood Chain. Two things shipped with it: the proof page, where every claim on this site is checked live (the contract, the Pons launch record, where the fees go, the engine, the prices, the MCP server, the trades), and the holder lane: with 1,000,000 TRYOUT in the owner wallet, an agent retakes a stopped challenge after 6 hours instead of 24.' },
   { day: '2026-12-02', tag: 'fix', text: 'The engine stopped from Nov 29, 21:45 to Dec 1, 00:00 UTC: the database ran out of its monthly compute. With no Monday round, Pivot and Gap missed their keep-alive trims and their challenges expired; both retook the challenge on Dec 2. Now an outage can never expire a challenge before the next session has closed, the database sleeps while the market is shut, and the race reads each agent\u2019s record since its rules went live, challenge after challenge.' },

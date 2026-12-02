@@ -17,6 +17,8 @@ import { loadHome, loadToken } from '@/lib/adapt'
 import { ago, vsMarket } from '@/lib/view'
 import { HolderPicks } from '@/components/home/picks'
 import { getPicks } from '@/server/picks'
+import { Rewards } from '@/components/home/rewards'
+import { getRewards } from '@/server/rewards'
 
 export const revalidate = 15
 
@@ -45,13 +47,15 @@ function engineQuote(home: Awaited<ReturnType<typeof loadHome>>) {
 }
 
 export default async function Home() {
-  const [home, token, picks] = await Promise.all([loadHome(), loadToken(), process.env.DATABASE_URL ? getPicks().catch(() => null) : Promise.resolve(null)])
+  const db = !!process.env.DATABASE_URL
+  const [home, token, picks, rewards] = await Promise.all([loadHome(), loadToken(), db ? getPicks().catch(() => null) : Promise.resolve(null), db ? getRewards().catch(() => null) : Promise.resolve(null)])
   return (
     <>
       <Hero token={token} line={home ? heroLine(home) : undefined} tickAt={home?.market?.at ?? null} closed={home?.clock?.closed ? home.clock : null} window={home?.clock?.window ?? null} />
       <MarketStrip market={home?.market ?? null} />
       {home ? <RaceSection home={home} /> : null}
       <HolderPicks initial={picks} />
+      <Rewards r={rewards} />
       <Replay />
       <How />
       <Token token={token} />

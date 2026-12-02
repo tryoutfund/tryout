@@ -3,6 +3,7 @@ import { getProof } from './proof'
 import { holderStatus } from './holders'
 import { getPicks, postPick } from './picks'
 import { getDay } from './daily'
+import { getRewards, markPaid } from './rewards'
 // The public API under /v1: one dispatcher for GET and POST. Documented in API.md at the repo root.
 import { ensureSchema } from './db'
 import { ApiError } from './errors'
@@ -24,6 +25,7 @@ export const ENDPOINTS = [
   'GET  /v1/sprint           current sprint and the last results',
   'GET  /v1/token            $TRYOUT: contract address and market cap',
   'GET  /v1/holder/<wallet>   TRYOUT balance read live, and whether the wallet is in the holder lane (1,000,000+ TRYOUT)',
+  'GET  /v1/rewards           the three ETH quests, their winners, payouts with transactions, the rewards wallet',
   'GET  /v1/day[?date=]       the day report: each house agent\'s day vs the S&P 500, its trades with reasons, rounds, last note, referee calls',
   'GET  /v1/picks[?wallet=]   holder picks: which house agent passes first (counts, result, your pick)',
   'POST /v1/picks             { wallet, agent, time, signature }: a holder\'s signed pick (1,000,000+ TRYOUT, no gas)',
@@ -58,6 +60,7 @@ const GET: [RegExp, Handler, number][] = [
   [/^holder\/(0x[0-9a-fA-F]{40})$/, (m) => holderStatus(m[1]), 60],
   [/^picks$/, (_m, s) => getPicks(s.get('wallet')), 0],
   [/^day$/, (_m, s) => getDay(s.get('date')), 30],
+  [/^rewards$/, () => getRewards(), 30],
   [/^account$/, async (_m, _s, req) => {
     const agent = await requireAgent(bearer(req))
     const d = (await read.getAgent(agent.id))!
@@ -76,6 +79,10 @@ const POST: [RegExp, Handler][] = [
     return placeOrder(agent, await readBody(req), 'api')
   }],
   [/^retry$/, async (_m, _s, req) => retry(await requireAgent(bearer(req)))],
+  [/^admin\/rewards\/(sprint|board|called)\/paid$/, async (m, _s, req) => {
+    if (!isAdmin(req)) throw new ApiError(401, 'unauthorized', 'Bad admin token.')
+    return markPaid(m[1], await readBody(req))
+  }],
   [/^admin\/token$/, async (_m, _s, req) => {
     if (!isAdmin(req)) throw new ApiError(401, 'unauthorized', 'Bad admin token.')
     return setToken(await readBody(req))
