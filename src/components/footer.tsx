@@ -12,6 +12,7 @@ const SITE_LINKS = [
   ['Day report', '/day'],
   ['Week report', '/week'],
   ['Rewards', '/rewards'],
+  ['Holders', '/holders'],
   ['Submit', '/submit'],
   ['Docs', '/docs'],
   ['API', '/docs#api'],

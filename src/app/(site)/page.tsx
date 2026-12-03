@@ -16,6 +16,8 @@ import { DecisionSection } from '@/components/live/decision-section'
 import { loadHome, loadToken } from '@/lib/adapt'
 import { ago, vsMarket } from '@/lib/view'
 import { HolderPicks } from '@/components/home/picks'
+import { HolderVote } from '@/components/home/vote'
+import { getVote } from '@/server/vote'
 import { getPicks } from '@/server/picks'
 import { Rewards } from '@/components/home/rewards'
 import { getRewards } from '@/server/rewards'
@@ -48,12 +50,13 @@ function engineQuote(home: Awaited<ReturnType<typeof loadHome>>) {
 
 export default async function Home() {
   const db = !!process.env.DATABASE_URL
-  const [home, token, picks, rewards] = await Promise.all([loadHome(), loadToken(), db ? getPicks().catch(() => null) : Promise.resolve(null), db ? getRewards().catch(() => null) : Promise.resolve(null)])
+  const [home, token, picks, rewards, vote] = await Promise.all([loadHome(), loadToken(), db ? getPicks().catch(() => null) : Promise.resolve(null), db ? getRewards().catch(() => null) : Promise.resolve(null), db ? getVote().catch(() => null) : Promise.resolve(null)])
   return (
     <>
       <Hero token={token} line={home ? heroLine(home) : undefined} tickAt={home?.market?.at ?? null} closed={home?.clock?.closed ? home.clock : null} window={home?.clock?.window ?? null} />
       <MarketStrip market={home?.market ?? null} />
       {home ? <RaceSection home={home} /> : null}
+      <HolderVote initial={vote} />
       <HolderPicks initial={picks} />
       <Rewards r={rewards} />
       <Replay />

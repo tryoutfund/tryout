@@ -557,7 +557,7 @@ function watchWhy(agentId: string, ctx: StrategyCtx): string {
       const free = ['SPY', 'QQQ'].map((s) => { const m = live(ctx, s), ma = smaOf(m, p.trendMA), r = retOf(m, p.reboundDays); return m && ma != null && r != null && !held(ctx, s) && m.price! <= ma ? { s, r } : null }).filter((x): x is { s: string; r: number } => !!x)
       const past = free.find((x) => x.r <= -p.reboundDrop)
       const trigger = past ? `${past.s} is past the −${p.reboundDrop}% rebound trigger (${p2(past.r)} in 3 sessions)` : free.length ? `a rebound buy needs −${p.reboundDrop}% in 3 sessions (now ${free.map((x) => `${x.s} ${p2(x.r)}`).join(', ')})` : null
-      return `watching the indexes against their 100-day averages (${vs.join(', ')})${trigger ? `; ${trigger}` : ''}; ${tail}`
+      return `watching the indexes against their 100-day averages${vs.length ? ` (${vs.join(', ')})` : ''}${trigger ? `; ${trigger}` : ''}; ${tail}`
     }
     case 'fade': {
       const p = P.v7.fade, sn = sleeveNote(ctx)

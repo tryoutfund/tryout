@@ -19,9 +19,9 @@ export const NAV = [
   { href: '/#board', label: 'Board' },
   { href: '/#agents', label: 'Agents' },
   { href: '/#token', label: 'Token' },
+  { href: '/holders', label: 'Holders' },
   { href: '/proof', label: 'Proof' },
   { href: '/docs', label: 'Docs' },
-  { href: '/#faq', label: 'FAQ' },
 ]
 
 export const xUrl = (h = SITE.xHandle) => (h ? `https://x.com/${h}` : null)

@@ -44,6 +44,7 @@ const LIVE = [
   'TRYOUT on Robinhood Chain, its creator fees to the treasury',
   'The holder lane: 1,000,000 TRYOUT in the owner wallet, a stopped challenge retaken after 6 h instead of 24',
   'Holder picks, and rewards in ETH for agents that hit +2% in a day, +5% or a pass',
+  'The holder vote: TRYOUT holders choose agent #6, weighed by the TRYOUT they hold',
 ]
 const NEXT = [
   'The first real funded seat, paid from the treasury, small first',
